@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-08-20 15:01:48.872432",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company_details_section",
+  "company_name",
+  "industry_type",
+  "column_break_hrso",
+  "company_id",
+  "established_date",
+  "section_break_epsl",
+  "address",
+  "website_url",
+  "email_address",
+  "column_break_aeqn",
+  "state",
+  "city",
+  "zip_code",
+  "phone_number",
+  "section_break_wfxj",
+  "primary_contact_name",
+  "contact_titleposition",
+  "column_break_oivh",
+  "contact_phone_number",
+  "contact_email_address"
+ ],
+ "fields": [
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Company Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_id",
+   "fieldtype": "Data",
+   "label": "Company ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "industry_type",
+   "fieldtype": "Select",
+   "label": "Industry Type",
+   "options": "Manufacturing\nChemical\nPharmaceutical\nTextile\nEngineering\nIT/ITES\nOther"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "State",
+   "reqd": 1
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zip_code",
+   "fieldtype": "Int",
+   "label": "Zip Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Phone",
+   "label": "Phone Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email_address",
+   "fieldtype": "Data",
+   "label": "Email Address"
+  },
+  {
+   "fieldname": "website_url",
+   "fieldtype": "Data",
+   "label": "Website URL"
+  },
+  {
+   "fieldname": "established_date",
+   "fieldtype": "Date",
+   "label": "Established Date"
+  },
+  {
+   "fieldname": "section_break_wfxj",
+   "fieldtype": "Section Break",
+   "label": "Contact Information"
+  },
+  {
+   "fieldname": "primary_contact_name",
+   "fieldtype": "Data",
+   "label": "Primary Contact Name"
+  },
+  {
+   "fieldname": "contact_titleposition",
+   "fieldtype": "Data",
+   "label": "Contact Title/Position"
+  },
+  {
+   "fieldname": "contact_phone_number",
+   "fieldtype": "Data",
+   "label": "Contact Phone Number"
+  },
+  {
+   "fieldname": "contact_email_address",
+   "fieldtype": "Data",
+   "label": "Contact Email Address"
+  },
+  {
+   "fieldname": "column_break_oivh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_hrso",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_epsl",
+   "fieldtype": "Section Break",
+   "label": "Address Details"
+  },
+  {
+   "fieldname": "column_break_aeqn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company_details_section",
+   "fieldtype": "Section Break",
+   "label": "Company Details"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-20 16:58:10.418510",
+ "modified_by": "Administrator",
+ "module": "hospital",
+ "name": "Client Company",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

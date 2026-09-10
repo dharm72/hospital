@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:unique_id",
+ "creation": "2026-08-20 17:01:17.759794",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "unique_id",
+  "employee_name",
+  "gender",
+  "serial_number_register",
+  "residence",
+  "column_break_ce1",
+  "company",
+  "fathers_name",
+  "dob_age",
+  "photo",
+  "photo_preview"
+ ],
+ "fields": [
+  {
+   "fieldname": "unique_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unique ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "serial_number_register",
+   "fieldtype": "Data",
+   "label": "Serial Number in Register of Adult Workers"
+  },
+  {
+   "fieldname": "column_break_ce1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company Name",
+   "options": "Client Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name of Worker",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fathers_name",
+   "fieldtype": "Data",
+   "label": "Father's Name"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "Gender",
+   "options": "Male\nFemale\nOthers",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dob_age",
+   "fieldtype": "Data",
+   "label": "Date of Birth / Age (Years)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "residence",
+   "fieldtype": "Small Text",
+   "label": "Residence"
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Upload Photo"
+  },
+  {
+   "fieldname": "photo_preview",
+   "fieldtype": "Image",
+   "label": "Photo Preview",
+   "options": "photo"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "make_attachments_public": 1,
+ "modified": "2026-08-25 19:06:02.265839",
+ "modified_by": "Administrator",
+ "module": "hospital",
+ "name": "Client Employee",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

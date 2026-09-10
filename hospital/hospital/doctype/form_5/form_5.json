@@ -1,0 +1,460 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-09-02 16:35:16.054539",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "a_section",
+  "worker_name",
+  "permanent_address",
+  "under_esi",
+  "column_break_zssg",
+  "dob_age",
+  "gender",
+  "total_number_of_family_members",
+  "total_monthly_family_income",
+  "under_other_scheme",
+  "section_break_fyga",
+  "present_designation",
+  "duration_of_service",
+  "night_shift_per_week",
+  "column_break_rvlr",
+  "work_profile",
+  "working_hours_per_shift",
+  "night_sheet_per_month",
+  "section_break_nijg",
+  "anaemia",
+  "jaundice",
+  "asthma",
+  "copd",
+  "diseas_history",
+  "vertigo_dizziness",
+  "vertigo_dizziness_copy",
+  "major_illness",
+  "history",
+  "occupational_injury",
+  "column_break_evhk",
+  "diabetes_mellitus",
+  "hypertension",
+  "any_cancer",
+  "chronic_low_back_pain",
+  "chronic_pain_in_hand_or_elbow",
+  "hernia",
+  "hydrocele",
+  "varicose_vein",
+  "haemorrhoids",
+  "dermatitis_if_yes_specify_site",
+  "hearing_impairment",
+  "visual_impairment",
+  "section_break_iywf",
+  "smoking_habit",
+  "chewing_tobacco",
+  "alcohol_addiction",
+  "dermatosis",
+  "respiratory_difficulty_chest_tightness",
+  "dry_cough",
+  "jaundice_or_hepatitis",
+  "column_break_impq",
+  "mucosal_irritation",
+  "dermatitis",
+  "back_pain",
+  "injury",
+  "tb",
+  "section_break_jhsj",
+  "general_skin_condition",
+  "temperature_f",
+  "bp_mmhg",
+  "spo2",
+  "examination_of_breast_of_female_employee",
+  "column_break_bsnz",
+  "weight_kg",
+  "height_cm",
+  "pulse_per_min",
+  "respiratory_rate"
+ ],
+ "fields": [
+  {
+   "fieldname": "worker_name",
+   "fieldtype": "Data",
+   "label": "Name of the Worker"
+  },
+  {
+   "fieldname": "column_break_zssg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "permanent_address",
+   "fieldtype": "Small Text",
+   "label": "Permanent Address"
+  },
+  {
+   "fieldname": "dob_age",
+   "fieldtype": "Data",
+   "label": "Age"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "gender",
+   "options": "\nMale\nFemale\nOther"
+  },
+  {
+   "fieldname": "under_esi",
+   "fieldtype": "Select",
+   "label": "Is the Employee under ESI Scheme? If Yes, Provide IP NUmber",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "total_number_of_family_members",
+   "fieldtype": "Int",
+   "label": "Total Number of Family Members"
+  },
+  {
+   "fieldname": "total_monthly_family_income",
+   "fieldtype": "Data",
+   "label": "Total Monthly Family Income"
+  },
+  {
+   "fieldname": "under_other_scheme",
+   "fieldtype": "Select",
+   "label": "Is the Employee under any other health Scheme apart from ESI-Scheme? If Yes, Provide the name of the scheme",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "a_section",
+   "fieldtype": "Section Break",
+   "label": "A. Demographics"
+  },
+  {
+   "fieldname": "section_break_fyga",
+   "fieldtype": "Section Break",
+   "label": "B. Occupational History"
+  },
+  {
+   "fieldname": "present_designation",
+   "fieldtype": "Data",
+   "label": "Present Designation"
+  },
+  {
+   "fieldname": "duration_of_service",
+   "fieldtype": "Data",
+   "label": "Duration of Service in the present work profile"
+  },
+  {
+   "fieldname": "night_shift_per_week",
+   "fieldtype": "Data",
+   "label": "Night Shift Per Week"
+  },
+  {
+   "fieldname": "column_break_rvlr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "work_profile",
+   "fieldtype": "Data",
+   "label": "Work Profile"
+  },
+  {
+   "fieldname": "working_hours_per_shift",
+   "fieldtype": "Data",
+   "label": "Working Hours per Shift"
+  },
+  {
+   "fieldname": "night_sheet_per_month",
+   "fieldtype": "Data",
+   "label": "Night Sheet Per Month"
+  },
+  {
+   "fieldname": "section_break_nijg",
+   "fieldtype": "Section Break",
+   "label": "C. Brief Review of Medical History: Diagnosed previously or currently under treatment or Currently suffering from"
+  },
+  {
+   "fieldname": "anaemia",
+   "fieldtype": "Select",
+   "label": "Anaemia",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "jaundice",
+   "fieldtype": "Select",
+   "label": "Jaundice",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "asthma",
+   "fieldtype": "Select",
+   "label": "Asthma",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "copd",
+   "fieldtype": "Select",
+   "label": "COPD",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "diseas_history",
+   "fieldtype": "Select",
+   "label": "History of Any other Lung Disease",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "vertigo_dizziness",
+   "fieldtype": "Select",
+   "label": "Vertigo Dizziness",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "column_break_evhk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vertigo_dizziness_copy",
+   "fieldtype": "Select",
+   "label": "Vertigo Dizziness Copy",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "major_illness",
+   "fieldtype": "Select",
+   "label": "Any Major Illness requiring hospitalization in last 1 year If Yes, Name of the Disease",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "occupational_injury",
+   "fieldtype": "Select",
+   "label": "Occupational Injury in Last 1 year: if yes Specify the Location of injury and frequency",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "diabetes_mellitus",
+   "fieldtype": "Select",
+   "label": "Diabetes Mellitus"
+  },
+  {
+   "fieldname": "hypertension",
+   "fieldtype": "Select",
+   "label": "Hypertension"
+  },
+  {
+   "fieldname": "any_cancer",
+   "fieldtype": "Select",
+   "label": "Any Cancer If Yes, Please Specify the Cancer"
+  },
+  {
+   "fieldname": "chronic_low_back_pain",
+   "fieldtype": "Select",
+   "label": "Chronic Low Back Pain"
+  },
+  {
+   "fieldname": "chronic_pain_in_hand_or_elbow",
+   "fieldtype": "Select",
+   "label": "Chronic Pain in hand or Elbow"
+  },
+  {
+   "fieldname": "hernia",
+   "fieldtype": "Select",
+   "label": "Hernia"
+  },
+  {
+   "fieldname": "hydrocele",
+   "fieldtype": "Select",
+   "label": "Hydrocele"
+  },
+  {
+   "fieldname": "varicose_vein",
+   "fieldtype": "Select",
+   "label": "Varicose Vein"
+  },
+  {
+   "fieldname": "haemorrhoids",
+   "fieldtype": "Select",
+   "label": "Haemorrhoids"
+  },
+  {
+   "fieldname": "history",
+   "fieldtype": "Select",
+   "label": "History of amputation/fracture/dislocation injury during work (If Yes, please specify)"
+  },
+  {
+   "fieldname": "dermatitis_if_yes_specify_site",
+   "fieldtype": "Select",
+   "label": "Dermatitis If Yes, specify Site"
+  },
+  {
+   "fieldname": "hearing_impairment",
+   "fieldtype": "Select",
+   "label": "Hearing Impairment"
+  },
+  {
+   "fieldname": "visual_impairment",
+   "fieldtype": "Select",
+   "label": "Visual Impairment"
+  },
+  {
+   "fieldname": "section_break_iywf",
+   "fieldtype": "Section Break",
+   "label": "D. Current Symptoms-Diseases Module"
+  },
+  {
+   "fieldname": "smoking_habit",
+   "fieldtype": "Select",
+   "label": "Smoking habit",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "chewing_tobacco",
+   "fieldtype": "Select",
+   "label": "Chewing Tobacco or Pan Masala or Gutkha",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "alcohol_addiction",
+   "fieldtype": "Select",
+   "label": "Alcohol Addiction",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "dermatosis",
+   "fieldtype": "Select",
+   "label": "Dermatosis (Irritant Contact)",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "respiratory_difficulty_chest_tightness",
+   "fieldtype": "Select",
+   "label": "Symptoms like Respiratory Difficulty/ Chest Tightness",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "dry_cough",
+   "fieldtype": "Select",
+   "label": "Dry Cough at beginning of shift",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "jaundice_or_hepatitis",
+   "fieldtype": "Select",
+   "label": "Jaundice or Hepatitis",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "column_break_impq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mucosal_irritation",
+   "fieldtype": "Select",
+   "label": "Mucosal Irritation of eyes/Nose/Throat with response to chemical agent or biological agent",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "dermatitis",
+   "fieldtype": "Select",
+   "label": "Dermatitis/Eczema/Chloracne/Allergic Contact Dermatitis",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "back_pain",
+   "fieldtype": "Select",
+   "label": "Currently suffering from Low Back Pain / Pain in hand or Elbow: / Visual Problems / Hearing Problems",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "injury",
+   "fieldtype": "Select",
+   "label": "Any current injury (amputation/ fracture/ dislocation)",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "tb",
+   "fieldtype": "Select",
+   "label": "Currently suffering from TB",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "section_break_jhsj",
+   "fieldtype": "Section Break",
+   "label": "E. Physical Examination"
+  },
+  {
+   "fieldname": "general_skin_condition",
+   "fieldtype": "Data",
+   "label": "General Skin Condition"
+  },
+  {
+   "fieldname": "column_break_bsnz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "temperature_f",
+   "fieldtype": "Data",
+   "label": "Temperature (F)"
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Data",
+   "label": "Weight (Kg)"
+  },
+  {
+   "fieldname": "height_cm",
+   "fieldtype": "Data",
+   "label": "Height (Cm)"
+  },
+  {
+   "fieldname": "bp_mmhg",
+   "fieldtype": "Data",
+   "label": "BP (MmHg)"
+  },
+  {
+   "fieldname": "pulse_per_min",
+   "fieldtype": "Data",
+   "label": "Pulse (/Min)"
+  },
+  {
+   "fieldname": "spo2",
+   "fieldtype": "Data",
+   "label": "SpO2"
+  },
+  {
+   "fieldname": "respiratory_rate",
+   "fieldtype": "Data",
+   "label": "Respiratory Rate"
+  },
+  {
+   "fieldname": "examination_of_breast_of_female_employee",
+   "fieldtype": "Data",
+   "label": "Examination of Breast of female employee"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-09-02 18:31:07.207076",
+ "modified_by": "Administrator",
+ "module": "hospital",
+ "name": "Form 5",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
