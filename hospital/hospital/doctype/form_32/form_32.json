@@ -7,8 +7,6 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "section_break_t3lb",
-  "amended_from",
   "section_break_eqwt",
   "unique_id",
   "worker_name",
@@ -22,14 +20,14 @@
   "father_name",
   "section_break_qtst",
   "department_works",
-  "dangerous_process_operation",
   "raw_materials_exposure",
   "reason_for_discharge",
   "column_break_kouw",
-  "hazardous_process_name",
   "nature_of_job",
   "date_of_posting",
   "date_of_leaving",
+  "hazardous_process",
+  "dangerous_operation",
   "section_break_hcnb",
   "exam_date",
   "nature_of_tests_results",
@@ -57,48 +55,42 @@
   "near_without_re",
   "distant_with_re",
   "distant_without_re",
+  "colour_blindness_re",
+  "client_employee",
   "column_break_cjes",
   "near_with_le",
   "near_without_le",
   "distant_with_le",
   "distant_without_le",
-  "client_employee",
+  "colour_blindness_le",
   "section_break_mnhw",
   "identification_marks",
+  "signature_of_the_factory_medical_officer_with_date",
   "column_break_vnin",
   "residence"
  ],
  "fields": [
-  {
-   "fieldname": "section_break_t3lb",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "amended_from",
-   "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Form 32",
-   "print_hide": 1,
-   "read_only": 1,
-   "search_index": 1
-  },
   {
    "fieldname": "section_break_eqwt",
    "fieldtype": "Section Break",
    "label": "Identity"
   },
   {
+   "default": "N/A",
    "fieldname": "unique_id",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Unique ID"
+   "label": "Unique Id"
   },
   {
    "fieldname": "company",
    "fieldtype": "Link",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Company Name",
-   "options": "Client Company"
+   "options": "Client Company",
+   "reqd": 1
   },
   {
    "fieldname": "photo",
@@ -112,28 +104,36 @@
    "options": "photo"
   },
   {
+   "default": "N/A",
    "fieldname": "serial_number_register",
    "fieldtype": "Data",
-   "label": "Serial Number in the Register of Adult Workers"
+   "label": "Serial Number in the Register of adult Workers"
   },
   {
+   "default": "N/A",
    "fieldname": "worker_name",
    "fieldtype": "Data",
+   "in_filter": 1,
    "in_list_view": 1,
-   "label": "Name of Worker"
+   "in_standard_filter": 1,
+   "label": "Name of Worker",
+   "reqd": 1
   },
   {
    "fieldname": "gender",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Gender",
-   "options": "\nMale\nFemale\nOthers"
+   "label": "Sex",
+   "options": "\nMale\nFemale\nOthers",
+   "reqd": 1
   },
   {
+   "default": "N/A",
    "fieldname": "dob_age",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Date Of Birth / Age in Years"
+   "label": "Date of birth / Age in years",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_tleb",
@@ -145,44 +145,42 @@
    "label": "Employment Details"
   },
   {
+   "default": "N/A",
    "fieldname": "department_works",
    "fieldtype": "Data",
-   "label": "Department Works"
+   "label": "Department Works",
+   "reqd": 1
   },
   {
-   "fieldname": "hazardous_process_name",
-   "fieldtype": "Data",
-   "label": "Name of Hazardous Process"
-  },
-  {
-   "fieldname": "dangerous_process_operation",
-   "fieldtype": "Data",
-   "label": "Dangerous Process/Operation"
-  },
-  {
+   "default": "N/A",
    "fieldname": "nature_of_job",
    "fieldtype": "Data",
-   "label": "Nature of Job or Occupation"
+   "label": "Nature of job or occupation",
+   "reqd": 1
   },
   {
+   "default": "N/A",
    "fieldname": "raw_materials_exposure",
    "fieldtype": "Data",
-   "label": "Raw Materials, Products or By-products Likely to be Exposed to"
+   "label": "Raw materials, products or By-products likely to be exposed to"
   },
   {
    "fieldname": "date_of_posting",
    "fieldtype": "Date",
-   "label": "Date of Posting/Joining"
+   "in_filter": 1,
+   "in_standard_filter": 1,
+   "label": "Date of posting"
   },
   {
    "fieldname": "date_of_leaving",
    "fieldtype": "Date",
-   "label": "Date of Leaving or Transfer"
+   "label": "Date of leaving or transfer"
   },
   {
+   "default": "N/A",
    "fieldname": "reason_for_discharge",
    "fieldtype": "Small Text",
-   "label": "Reasons for Discharge/Leaving or Transfer"
+   "label": "Reasons for Discharge/leaving or transfer"
   },
   {
    "fieldname": "column_break_kouw",
@@ -191,34 +189,39 @@
   {
    "fieldname": "section_break_hcnb",
    "fieldtype": "Section Break",
-   "label": "Medical Examination Results Therefore"
+   "label": "Medical examination Results therefore"
   },
   {
    "fieldname": "exam_date",
    "fieldtype": "Date",
-   "label": "Date"
+   "label": "Date",
+   "reqd": 1
   },
   {
+   "default": "N/A",
    "fieldname": "signs_symptoms_summary",
    "fieldtype": "Small Text",
-   "label": "Signs and Symptoms Observed During Examination"
+   "label": "Signs and symptoms Observed during examination"
   },
   {
+   "default": "N/A",
    "fieldname": "nature_of_tests_results",
    "fieldtype": "Data",
-   "label": "Nature of Tests & Results Thereof"
+   "label": "Nature of tests & results thereof"
   },
   {
    "fieldname": "fit_unfit_result",
    "fieldtype": "Select",
    "label": "Result Fit/Unfit",
-   "options": "Fit\nUnfit"
+   "options": "Fit\nUnfit",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_vpst",
    "fieldtype": "Column Break"
   },
   {
+   "default": "N/A",
    "fieldname": "present_complain",
    "fieldtype": "Small Text",
    "label": "Present Complain"
@@ -230,7 +233,8 @@
   {
    "fieldname": "height_cm",
    "fieldtype": "Float",
-   "label": "Height (Cm)"
+   "label": "Height(Cm)",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_pghj",
@@ -239,53 +243,61 @@
   {
    "fieldname": "weight_kg",
    "fieldtype": "Float",
-   "label": "Weight (Kg)"
+   "label": "Weight(Kg)",
+   "reqd": 1
   },
   {
    "fieldname": "chest_before_cm",
    "fieldtype": "Float",
-   "label": "Chest Before (Cm)"
+   "label": "Chest Before(Cm)"
   },
   {
    "fieldname": "chest_after_cm",
    "fieldtype": "Float",
-   "label": "Chest After (Cm)"
+   "label": "Chest After(Cm)"
   },
   {
    "fieldname": "temperature_f",
    "fieldtype": "Float",
-   "label": "Temperature (F)"
+   "label": "Temperature(F)"
   },
   {
+   "default": "N/A",
    "fieldname": "bp_mmhg",
    "fieldtype": "Data",
-   "label": "BP (MmHg)"
+   "label": "BP(MmHg)",
+   "reqd": 1
   },
   {
    "fieldname": "pulse_per_min",
    "fieldtype": "Float",
-   "label": "Pulse (/Min)"
+   "label": "Pulse(/Min)",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_gghu",
    "fieldtype": "Section Break"
   },
   {
+   "default": "N/A",
    "fieldname": "near_with_re",
    "fieldtype": "Data",
    "label": "Near With RE"
   },
   {
+   "default": "N/A",
    "fieldname": "near_without_re",
    "fieldtype": "Data",
    "label": "Near Without RE"
   },
   {
+   "default": "N/A",
    "fieldname": "distant_with_re",
    "fieldtype": "Data",
    "label": "Distant With RE"
   },
   {
+   "default": "N/A",
    "fieldname": "distant_without_re",
    "fieldtype": "Data",
    "label": "Distant Without RE"
@@ -295,21 +307,25 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "N/A",
    "fieldname": "near_with_le",
    "fieldtype": "Data",
    "label": "Near With LE"
   },
   {
+   "default": "N/A",
    "fieldname": "near_without_le",
    "fieldtype": "Data",
    "label": "Near Without LE"
   },
   {
+   "default": "N/A",
    "fieldname": "distant_with_le",
    "fieldtype": "Data",
    "label": "Distant With LE"
   },
   {
+   "default": "N/A",
    "fieldname": "distant_without_le",
    "fieldtype": "Data",
    "label": "Distant Without LE"
@@ -317,31 +333,32 @@
   {
    "fieldname": "section_break_birx",
    "fieldtype": "Section Break",
-   "label": "If Declared Unfit for Work"
+   "label": "If declared unfit for work"
   },
   {
    "fieldname": "period_temp_withdrawal",
    "fieldtype": "Date",
-   "label": "Period of Temporary Withdrawal from that Work"
+   "label": "Period of temporary Withdrawal from that work"
   },
   {
    "fieldname": "date_declared_unfit",
    "fieldtype": "Date",
-   "label": "Date of Declaring Him Unfit for that Work"
+   "label": "Date of declaring him Unfit for that work"
   },
   {
    "fieldname": "date_issuing_fitness_certificate",
    "fieldtype": "Date",
-   "label": "Date of Issuing Fitness Certificate"
+   "label": "Date of issuing fitness Certificate"
   },
   {
    "fieldname": "column_break_utoq",
    "fieldtype": "Column Break"
   },
   {
+   "default": "N/A",
    "fieldname": "reason_for_withdrawal",
    "fieldtype": "Small Text",
-   "label": "Reasons for Such Withdrawal"
+   "label": "Reasons for such withdrawal"
   },
   {
    "fieldname": "client_employee",
@@ -354,6 +371,7 @@
    "read_only": 1
   },
   {
+   "default": "N/A",
    "fieldname": "father_name",
    "fieldtype": "Data",
    "label": "Father's Name"
@@ -364,24 +382,55 @@
   },
   {
    "fieldname": "identification_marks",
-   "fieldtype": "Data",
-   "label": "Identification marks"
+   "fieldtype": "Link",
+   "label": "Identification marks",
+   "options": "Identification Marks"
   },
   {
    "fieldname": "column_break_vnin",
    "fieldtype": "Column Break"
   },
   {
+   "default": "N/A",
    "fieldname": "residence",
    "fieldtype": "Data",
    "label": "Residence"
+  },
+  {
+   "default": "N/A",
+   "fieldname": "colour_blindness_re",
+   "fieldtype": "Data",
+   "label": "Colour Blindness RE"
+  },
+  {
+   "default": "N/A",
+   "fieldname": "colour_blindness_le",
+   "fieldtype": "Data",
+   "label": "Colour Blindness LE"
+  },
+  {
+   "fieldname": "signature_of_the_factory_medical_officer_with_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Signature with date of the factory Medical Officer/ the Certifying Surgeon"
+  },
+  {
+   "fieldname": "hazardous_process",
+   "fieldtype": "Data",
+   "label": "Name of Hazardous process",
+   "options": "Applicable\nNot Applicable"
+  },
+  {
+   "fieldname": "dangerous_operation",
+   "fieldtype": "Data",
+   "label": "Dangerous process/operation"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "is_submittable": 1,
  "links": [],
- "modified": "2026-09-02 16:30:18.401634",
+ "make_attachments_public": 1,
+ "modified": "2026-10-25 13:01:25.402588",
  "modified_by": "Administrator",
  "module": "hospital",
  "name": "Form 32",
@@ -397,7 +446,6 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
-   "submit": 1,
    "write": 1
   }
  ],

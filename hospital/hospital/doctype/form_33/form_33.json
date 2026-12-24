@@ -1,13 +1,12 @@
 {
  "actions": [],
  "allow_bulk_edit": 1,
+ "allow_import": 1,
  "allow_rename": 1,
  "creation": "2026-08-20 16:18:39.060671",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "section_break_yhq5",
-  "amended_from",
   "section_break_tzon",
   "unique_id",
   "worker_name",
@@ -22,7 +21,9 @@
   "section_break_lggv",
   "residence",
   "name_of_the_factory",
-  "worker_type",
+  "section_break_v0ky",
+  "hazardous_process",
+  "dangerous_operation",
   "column_break_ivsi",
   "address_of_the_factory",
   "section_break_mdtc",
@@ -59,27 +60,16 @@
  ],
  "fields": [
   {
-   "fieldname": "section_break_yhq5",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "amended_from",
-   "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Form 33",
-   "print_hide": 1,
-   "read_only": 1,
-   "search_index": 1
-  },
-  {
    "fieldname": "section_break_tzon",
    "fieldtype": "Section Break"
   },
   {
+   "default": "N/A",
    "fieldname": "unique_id",
    "fieldtype": "Data",
-   "label": "Unique ID"
+   "in_list_view": 1,
+   "label": "Unique ID",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_nyxg",
@@ -88,29 +78,42 @@
   {
    "fieldname": "company",
    "fieldtype": "Link",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Company Name",
-   "options": "Client Company"
+   "options": "Client Company",
+   "reqd": 1
   },
   {
+   "default": "N/A",
    "fieldname": "worker_name",
    "fieldtype": "Data",
-   "label": "Name of the person examined"
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Name of the person examined",
+   "reqd": 1
   },
   {
    "fieldname": "gender",
    "fieldtype": "Select",
-   "label": "Gender",
-   "options": "Male\nFemale\nOthers"
+   "in_list_view": 1,
+   "label": "Sex",
+   "options": "Male\nFemale\nOthers",
+   "reqd": 1
   },
   {
+   "default": "N/A",
    "fieldname": "father_name",
    "fieldtype": "Data",
    "label": "Father's Name"
   },
   {
+   "default": "N/A",
    "fieldname": "serial_number_register",
    "fieldtype": "Data",
-   "label": "Serial Number in the Register of Adult Workers"
+   "label": "Serial number in the register of adult workers"
   },
   {
    "fieldname": "photo",
@@ -124,15 +127,18 @@
    "options": "photo"
   },
   {
+   "default": "N/A",
    "fieldname": "dob_age",
    "fieldtype": "Data",
-   "label": "Date Of Birth / Age in Years"
+   "label": "Date of birth / Age in years, if available",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_lggv",
    "fieldtype": "Section Break"
   },
   {
+   "default": "N/A",
    "fieldname": "residence",
    "fieldtype": "Data",
    "label": "Residence"
@@ -142,26 +148,23 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "N/A",
    "fieldname": "address_of_the_factory",
    "fieldtype": "Small Text",
-   "label": "Address of the Factory"
+   "label": "Address of the factory"
   },
   {
+   "default": "N/A",
    "fieldname": "name_of_the_factory",
    "fieldtype": "Data",
-   "label": "Name Of The Factory"
-  },
-  {
-   "fieldname": "worker_type",
-   "fieldtype": "Select",
-   "label": "The worker is employed/proposed",
-   "options": "Hazardous process\nDangerous operation"
+   "label": "Name of the factory"
   },
   {
    "fieldname": "section_break_mdtc",
    "fieldtype": "Section Break"
   },
   {
+   "default": "N/A",
    "fieldname": "examination_year",
    "fieldtype": "Data",
    "label": "Examination Year"
@@ -171,21 +174,24 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "N/A",
    "fieldname": "reason",
    "fieldtype": "Data",
    "label": "Reason"
   },
   {
+   "default": "N/A",
    "fieldname": "previous_certificate_no",
    "fieldtype": "Data",
-   "label": "Previous Certificate No"
+   "label": "Serial number of previous certificate"
   },
   {
    "fieldname": "date_of_examination",
    "fieldtype": "Date",
-   "label": "Date Of Examination"
+   "label": "Date of examination"
   },
   {
+   "default": "N/A",
    "fieldname": "worker_status",
    "fieldtype": "Data",
    "label": "Worker Status"
@@ -195,6 +201,7 @@
    "fieldtype": "Section Break"
   },
   {
+   "default": "N/A",
    "fieldname": "present_complain",
    "fieldtype": "Small Text",
    "label": "Present Complain"
@@ -202,7 +209,8 @@
   {
    "fieldname": "height_cm",
    "fieldtype": "Float",
-   "label": "Height (Cm)"
+   "label": "Height (Cm)",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_tavt",
@@ -211,7 +219,8 @@
   {
    "fieldname": "weight_kg",
    "fieldtype": "Float",
-   "label": "Weight (Kg)"
+   "label": "Weight (Kg)",
+   "reqd": 1
   },
   {
    "fieldname": "chest_before_cm",
@@ -229,25 +238,30 @@
    "label": "Temperature (F)"
   },
   {
+   "default": "N/A",
    "fieldname": "bp_mmhg",
    "fieldtype": "Data",
-   "label": "BP (MmHg)"
+   "label": "BP (MmHg)",
+   "reqd": 1
   },
   {
    "fieldname": "pulse_per_min",
    "fieldtype": "Float",
-   "label": "Pulse (/Min)"
+   "label": "Pulse (/Min)",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_ssrj",
    "fieldtype": "Section Break"
   },
   {
+   "default": "N/A",
    "fieldname": "near_with_re",
    "fieldtype": "Data",
    "label": "Near With RE"
   },
   {
+   "default": "N/A",
    "fieldname": "near_without_re",
    "fieldtype": "Data",
    "label": "Near Without RE"
@@ -257,31 +271,37 @@
    "fieldtype": "Column Break"
   },
   {
+   "default": "N/A",
    "fieldname": "near_with_le",
    "fieldtype": "Data",
    "label": "Near With LE"
   },
   {
+   "default": "N/A",
    "fieldname": "near_without_le",
    "fieldtype": "Data",
    "label": "Near Without LE"
   },
   {
+   "default": "N/A",
    "fieldname": "distant_with_re",
    "fieldtype": "Data",
    "label": "Distant With RE"
   },
   {
+   "default": "N/A",
    "fieldname": "distant_without_re",
    "fieldtype": "Data",
    "label": "Distant Without RE"
   },
   {
+   "default": "N/A",
    "fieldname": "distant_with_le",
    "fieldtype": "Data",
    "label": "Distant With LE"
   },
   {
+   "default": "N/A",
    "fieldname": "distant_without_le",
    "fieldtype": "Data",
    "label": "Distant Without LE"
@@ -293,12 +313,12 @@
   {
    "fieldname": "signature_of_the_factory_medical_officer_with_date",
    "fieldtype": "Date",
-   "label": "Signature of the Factory medical Officer with date"
+   "label": "Signature of the Factory Medical Officer with date",
+   "reqd": 1
   },
   {
    "fieldname": "form_32",
    "fieldtype": "Link",
-   "in_standard_filter": 1,
    "label": "Form 32",
    "no_copy": 1,
    "options": "Form 32",
@@ -307,15 +327,31 @@
   },
   {
    "fieldname": "identification_marks",
+   "fieldtype": "Link",
+   "label": "Identification marks",
+   "options": "Identification Marks"
+  },
+  {
+   "fieldname": "section_break_v0ky",
+   "fieldtype": "Section Break",
+   "label": "The worker is employed / proposed to be employed in"
+  },
+  {
+   "fieldname": "hazardous_process",
    "fieldtype": "Data",
-   "label": "Identification marks"
+   "label": "Hazardous process"
+  },
+  {
+   "fieldname": "dangerous_operation",
+   "fieldtype": "Data",
+   "label": "Dangerous operation"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
- "is_submittable": 1,
  "links": [],
- "modified": "2026-09-02 16:19:17.362437",
+ "make_attachments_public": 1,
+ "modified": "2026-10-25 13:02:15.413792",
  "modified_by": "Administrator",
  "module": "hospital",
  "name": "Form 33",
@@ -331,7 +367,6 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
-   "submit": 1,
    "write": 1
   }
  ],

@@ -1,21 +1,27 @@
 {
  "actions": [],
- "allow_bulk_edit": 1,
+ "allow_import": 1,
  "allow_rename": 1,
  "creation": "2026-09-02 16:35:16.054539",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "a_section",
+  "unique_id",
+  "company",
   "worker_name",
   "permanent_address",
   "under_esi",
+  "esi_ip_number",
   "column_break_zssg",
+  "form_32",
   "dob_age",
   "gender",
   "total_number_of_family_members",
   "total_monthly_family_income",
   "under_other_scheme",
+  "other_scheme_name",
+  "remarks_demographics",
   "section_break_fyga",
   "present_designation",
   "duration_of_service",
@@ -24,21 +30,26 @@
   "work_profile",
   "working_hours_per_shift",
   "night_sheet_per_month",
+  "remarks_occupational",
   "section_break_nijg",
   "anaemia",
   "jaundice",
   "asthma",
   "copd",
   "diseas_history",
+  "lung_disease_details",
   "vertigo_dizziness",
-  "vertigo_dizziness_copy",
   "major_illness",
+  "major_illness_name",
   "history",
+  "injury_history_details",
   "occupational_injury",
+  "occupational_injury_details",
   "column_break_evhk",
   "diabetes_mellitus",
   "hypertension",
   "any_cancer",
+  "cancer_details",
   "chronic_low_back_pain",
   "chronic_pain_in_hand_or_elbow",
   "hernia",
@@ -46,8 +57,10 @@
   "varicose_vein",
   "haemorrhoids",
   "dermatitis_if_yes_specify_site",
+  "dermatitis_site",
   "hearing_impairment",
   "visual_impairment",
+  "remarks_medical_history",
   "section_break_iywf",
   "smoking_habit",
   "chewing_tobacco",
@@ -62,7 +75,9 @@
   "back_pain",
   "injury",
   "tb",
+  "remarks_current_symptoms",
   "section_break_jhsj",
+  "date_of_examination",
   "general_skin_condition",
   "temperature_f",
   "bp_mmhg",
@@ -72,22 +87,146 @@
   "weight_kg",
   "height_cm",
   "pulse_per_min",
-  "respiratory_rate"
+  "respiratory_rate",
+  "remarks_physical_examination",
+  "section_break_investigation",
+  "routine_blood_report",
+  "column_break_investigation",
+  "blood_group",
+  "hb_electrophoresis",
+  "section_break_parameters",
+  "hb_result",
+  "total_wbc_dc_result",
+  "platelet_count_result",
+  "esr_result",
+  "fbs_result",
+  "ppbs_result",
+  "hba1c_result",
+  "bun_result",
+  "creatinine_result",
+  "total_protein_result",
+  "albumin_result",
+  "globulin_result",
+  "sgot_result",
+  "sgpt_result",
+  "bilirubin_result",
+  "urine_re_result",
+  "urine_me_result",
+  "psa_result",
+  "column_break_parameters",
+  "hb_value",
+  "total_wbc_dc_value",
+  "platelet_count_value",
+  "esr_value",
+  "fbs_value",
+  "ppbs_value",
+  "hba1c_value",
+  "bun_value",
+  "creatinine_value",
+  "total_protein_value",
+  "albumin_value",
+  "globulin_value",
+  "sgot_value",
+  "sgpt_value",
+  "bilirubin_value",
+  "urine_re_value",
+  "urine_me_value",
+  "psa_value",
+  "section_break_xray",
+  "xray_date",
+  "xray_result",
+  "column_break_xray",
+  "xray_value",
+  "xray_report",
+  "section_break_eye",
+  "eye_examination_report",
+  "column_break_eye",
+  "eye_examination_remarks",
+  "section_break_ecg",
+  "ecg_echo_final_report",
+  "column_break_ecg",
+  "ecg_echo_attachment",
+  "section_break_height",
+  "working_at_height_applicable",
+  "section_break_special_exam",
+  "cardiovascular_exam",
+  "labyrinthine_tests",
+  "neurological_exam",
+  "column_break_special_exam",
+  "diabetic_control_status",
+  "phobia_assessment",
+  "vertigo_evaluation",
+  "section_break_safety",
+  "walk_horizontal_bar_1ft",
+  "safety_belt_rope_knot",
+  "column_break_safety",
+  "walk_horizontal_structure_9ft",
+  "general_physique",
+  "section_break_other",
+  "other_information",
+  "section_break_sign",
+  "report_date",
+  "column_break_sign",
+  "signature"
  ],
  "fields": [
   {
+   "fieldname": "a_section",
+   "fieldtype": "Section Break",
+   "label": "A. Demographics"
+  },
+  {
+   "fieldname": "unique_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Unique ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company Name",
+   "options": "Client Company",
+   "reqd": 1
+  },
+  {
    "fieldname": "worker_name",
    "fieldtype": "Data",
+   "in_filter": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Name of the Worker"
+  },
+  {
+   "fieldname": "permanent_address",
+   "fieldtype": "Small Text",
+   "label": "Permanent Address"
+  },
+  {
+   "fieldname": "under_esi",
+   "fieldtype": "Select",
+   "label": "Is the Employee under ESI Scheme? If Yes, Provide IP Number",
+   "options": "\nYes\nNo"
+  },
+  {
+   "depends_on": "eval:doc.under_esi==\"Yes\"",
+   "fieldname": "esi_ip_number",
+   "fieldtype": "Data",
+   "label": "ESI IP Number"
   },
   {
    "fieldname": "column_break_zssg",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "permanent_address",
-   "fieldtype": "Small Text",
-   "label": "Permanent Address"
+   "fieldname": "form_32",
+   "fieldtype": "Link",
+   "label": "Form 32",
+   "options": "Form 32",
+   "read_only": 1
   },
   {
    "fieldname": "dob_age",
@@ -97,14 +236,8 @@
   {
    "fieldname": "gender",
    "fieldtype": "Select",
-   "label": "gender",
-   "options": "\nMale\nFemale\nOther"
-  },
-  {
-   "fieldname": "under_esi",
-   "fieldtype": "Select",
-   "label": "Is the Employee under ESI Scheme? If Yes, Provide IP NUmber",
-   "options": "\nYes\nNo"
+   "label": "Gender",
+   "options": "\nMale\nFemale\nOthers"
   },
   {
    "fieldname": "total_number_of_family_members",
@@ -123,9 +256,15 @@
    "options": "\nYes\nNo"
   },
   {
-   "fieldname": "a_section",
-   "fieldtype": "Section Break",
-   "label": "A. Demographics"
+   "depends_on": "eval:doc.under_other_scheme==\"Yes\"",
+   "fieldname": "other_scheme_name",
+   "fieldtype": "Data",
+   "label": "Name of the Other Health Scheme"
+  },
+  {
+   "fieldname": "remarks_demographics",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
   },
   {
    "fieldname": "section_break_fyga",
@@ -164,7 +303,12 @@
   {
    "fieldname": "night_sheet_per_month",
    "fieldtype": "Data",
-   "label": "Night Sheet Per Month"
+   "label": "Night Shift Per Month"
+  },
+  {
+   "fieldname": "remarks_occupational",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
   },
   {
    "fieldname": "section_break_nijg",
@@ -198,30 +342,44 @@
   {
    "fieldname": "diseas_history",
    "fieldtype": "Select",
-   "label": "History of Any other Lung Disease",
+   "label": "History of Any other Lung Disease (If Yes, Please Specify)",
    "options": "\nYes\nNo"
+  },
+  {
+   "depends_on": "eval:doc.diseas_history==\"Yes\"",
+   "fieldname": "lung_disease_details",
+   "fieldtype": "Data",
+   "label": "Lung Disease Details"
   },
   {
    "fieldname": "vertigo_dizziness",
    "fieldtype": "Select",
-   "label": "Vertigo Dizziness",
-   "options": "\nYes\nNo"
-  },
-  {
-   "fieldname": "column_break_evhk",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "vertigo_dizziness_copy",
-   "fieldtype": "Select",
-   "label": "Vertigo Dizziness Copy",
+   "label": "Vertigo/Dizziness",
    "options": "\nYes\nNo"
   },
   {
    "fieldname": "major_illness",
    "fieldtype": "Select",
-   "label": "Any Major Illness requiring hospitalization in last 1 year If Yes, Name of the Disease",
+   "label": "Any Major Illness requiring hospitalization in last 1 year (If Yes, Name of the Disease)",
    "options": "\nYes\nNo"
+  },
+  {
+   "depends_on": "eval:doc.major_illness==\"Yes\"",
+   "fieldname": "major_illness_name",
+   "fieldtype": "Data",
+   "label": "Name of the Disease"
+  },
+  {
+   "fieldname": "history",
+   "fieldtype": "Select",
+   "label": "History of amputation/fracture/dislocation injury during work (If Yes, please specify)",
+   "options": "\nYes\nNo"
+  },
+  {
+   "depends_on": "eval:doc.history==\"Yes\"",
+   "fieldname": "injury_history_details",
+   "fieldtype": "Data",
+   "label": "Injury History Details"
   },
   {
    "fieldname": "occupational_injury",
@@ -230,69 +388,103 @@
    "options": "\nYes\nNo"
   },
   {
+   "depends_on": "eval:doc.occupational_injury==\"Yes\"",
+   "fieldname": "occupational_injury_details",
+   "fieldtype": "Data",
+   "label": "Location of Injury and Frequency"
+  },
+  {
+   "fieldname": "column_break_evhk",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "diabetes_mellitus",
    "fieldtype": "Select",
-   "label": "Diabetes Mellitus"
+   "label": "Diabetes Mellitus",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "hypertension",
    "fieldtype": "Select",
-   "label": "Hypertension"
+   "label": "Hypertension",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "any_cancer",
    "fieldtype": "Select",
-   "label": "Any Cancer If Yes, Please Specify the Cancer"
+   "label": "Any Cancer (If Yes, Please Specify the Cancer)",
+   "options": "\nYes\nNo"
+  },
+  {
+   "depends_on": "eval:doc.any_cancer==\"Yes\"",
+   "fieldname": "cancer_details",
+   "fieldtype": "Data",
+   "label": "Cancer Details"
   },
   {
    "fieldname": "chronic_low_back_pain",
    "fieldtype": "Select",
-   "label": "Chronic Low Back Pain"
+   "label": "Chronic Low Back Pain",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "chronic_pain_in_hand_or_elbow",
    "fieldtype": "Select",
-   "label": "Chronic Pain in hand or Elbow"
+   "label": "Chronic Pain in hand or Elbow",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "hernia",
    "fieldtype": "Select",
-   "label": "Hernia"
+   "label": "Hernia",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "hydrocele",
    "fieldtype": "Select",
-   "label": "Hydrocele"
+   "label": "Hydrocele",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "varicose_vein",
    "fieldtype": "Select",
-   "label": "Varicose Vein"
+   "label": "Varicose Vein",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "haemorrhoids",
    "fieldtype": "Select",
-   "label": "Haemorrhoids"
-  },
-  {
-   "fieldname": "history",
-   "fieldtype": "Select",
-   "label": "History of amputation/fracture/dislocation injury during work (If Yes, please specify)"
+   "label": "Haemorrhoids",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "dermatitis_if_yes_specify_site",
    "fieldtype": "Select",
-   "label": "Dermatitis If Yes, specify Site"
+   "label": "Dermatitis (If Yes, specify Site)",
+   "options": "\nYes\nNo"
+  },
+  {
+   "depends_on": "eval:doc.dermatitis_if_yes_specify_site==\"Yes\"",
+   "fieldname": "dermatitis_site",
+   "fieldtype": "Data",
+   "label": "Dermatitis Site"
   },
   {
    "fieldname": "hearing_impairment",
    "fieldtype": "Select",
-   "label": "Hearing Impairment"
+   "label": "Hearing Impairment",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "visual_impairment",
    "fieldtype": "Select",
-   "label": "Visual Impairment"
+   "label": "Visual Impairment",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "remarks_medical_history",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
   },
   {
    "fieldname": "section_break_iywf",
@@ -376,33 +568,30 @@
    "options": "\nYes\nNo"
   },
   {
+   "fieldname": "remarks_current_symptoms",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
    "fieldname": "section_break_jhsj",
    "fieldtype": "Section Break",
    "label": "E. Physical Examination"
   },
   {
+   "fieldname": "date_of_examination",
+   "fieldtype": "Date",
+   "label": "Date of Examination"
+  },
+  {
+   "description": "If any Dermatitis, please mention its location",
    "fieldname": "general_skin_condition",
    "fieldtype": "Data",
    "label": "General Skin Condition"
   },
   {
-   "fieldname": "column_break_bsnz",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "temperature_f",
-   "fieldtype": "Data",
+   "fieldtype": "Float",
    "label": "Temperature (F)"
-  },
-  {
-   "fieldname": "weight_kg",
-   "fieldtype": "Data",
-   "label": "Weight (Kg)"
-  },
-  {
-   "fieldname": "height_cm",
-   "fieldtype": "Data",
-   "label": "Height (Cm)"
   },
   {
    "fieldname": "bp_mmhg",
@@ -410,14 +599,33 @@
    "label": "BP (MmHg)"
   },
   {
-   "fieldname": "pulse_per_min",
-   "fieldtype": "Data",
-   "label": "Pulse (/Min)"
-  },
-  {
    "fieldname": "spo2",
    "fieldtype": "Data",
    "label": "SpO2"
+  },
+  {
+   "fieldname": "examination_of_breast_of_female_employee",
+   "fieldtype": "Data",
+   "label": "Examination of Breast of female employee"
+  },
+  {
+   "fieldname": "column_break_bsnz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "label": "Weight (Kg)"
+  },
+  {
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "label": "Height (Cm)"
+  },
+  {
+   "fieldname": "pulse_per_min",
+   "fieldtype": "Float",
+   "label": "Pulse (/Min)"
   },
   {
    "fieldname": "respiratory_rate",
@@ -425,15 +633,434 @@
    "label": "Respiratory Rate"
   },
   {
-   "fieldname": "examination_of_breast_of_female_employee",
+   "fieldname": "remarks_physical_examination",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "section_break_investigation",
+   "fieldtype": "Section Break",
+   "label": "F. Investigation Report"
+  },
+  {
+   "fieldname": "routine_blood_report",
+   "fieldtype": "Attach",
+   "label": "Routine Blood Investigation Report"
+  },
+  {
+   "fieldname": "column_break_investigation",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Once in a lifetime",
+   "fieldname": "blood_group",
+   "fieldtype": "Select",
+   "label": "Blood Grouping & Rh Typing",
+   "options": "\nA+\nA-\nB+\nB-\nAB+\nAB-\nO+\nO-"
+  },
+  {
+   "description": "Once in a lifetime",
+   "fieldname": "hb_electrophoresis",
    "fieldtype": "Data",
-   "label": "Examination of Breast of female employee"
+   "label": "HB Electrophoresis"
+  },
+  {
+   "fieldname": "section_break_parameters",
+   "fieldtype": "Section Break",
+   "label": "Investigation Parameters"
+  },
+  {
+   "fieldname": "hb_result",
+   "fieldtype": "Select",
+   "label": "Hb %",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "total_wbc_dc_result",
+   "fieldtype": "Select",
+   "label": "Total WBC Count and Differential Count",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "platelet_count_result",
+   "fieldtype": "Select",
+   "label": "Platelet Count",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "esr_result",
+   "fieldtype": "Select",
+   "label": "ESR",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "fbs_result",
+   "fieldtype": "Select",
+   "label": "FBS",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "ppbs_result",
+   "fieldtype": "Select",
+   "label": "PPBS",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "hba1c_result",
+   "fieldtype": "Select",
+   "label": "HBA1C level",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "bun_result",
+   "fieldtype": "Select",
+   "label": "BUN",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "creatinine_result",
+   "fieldtype": "Select",
+   "label": "Creatinine",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "total_protein_result",
+   "fieldtype": "Select",
+   "label": "Total Protein",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "albumin_result",
+   "fieldtype": "Select",
+   "label": "Albumin",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "globulin_result",
+   "fieldtype": "Select",
+   "label": "Globulin",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "sgot_result",
+   "fieldtype": "Select",
+   "label": "SGOT",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "sgpt_result",
+   "fieldtype": "Select",
+   "label": "SGPT",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "bilirubin_result",
+   "fieldtype": "Select",
+   "label": "Bilirubin",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "urine_re_result",
+   "fieldtype": "Select",
+   "label": "Urine RE",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "urine_me_result",
+   "fieldtype": "Select",
+   "label": "Urine ME",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "psa_result",
+   "fieldtype": "Select",
+   "label": "Prostate Specific Antigen (PSA)",
+   "options": "\nNormal\nIncrease\nDecrease"
+  },
+  {
+   "fieldname": "column_break_parameters",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hb_value",
+   "fieldtype": "Data",
+   "label": "Hb % - Value"
+  },
+  {
+   "fieldname": "total_wbc_dc_value",
+   "fieldtype": "Data",
+   "label": "Total WBC Count and Differential Count - Value"
+  },
+  {
+   "fieldname": "platelet_count_value",
+   "fieldtype": "Data",
+   "label": "Platelet Count - Value"
+  },
+  {
+   "fieldname": "esr_value",
+   "fieldtype": "Data",
+   "label": "ESR - Value"
+  },
+  {
+   "fieldname": "fbs_value",
+   "fieldtype": "Data",
+   "label": "FBS - Value"
+  },
+  {
+   "fieldname": "ppbs_value",
+   "fieldtype": "Data",
+   "label": "PPBS - Value"
+  },
+  {
+   "fieldname": "hba1c_value",
+   "fieldtype": "Data",
+   "label": "HBA1C level - Value"
+  },
+  {
+   "fieldname": "bun_value",
+   "fieldtype": "Data",
+   "label": "BUN - Value"
+  },
+  {
+   "fieldname": "creatinine_value",
+   "fieldtype": "Data",
+   "label": "Creatinine - Value"
+  },
+  {
+   "fieldname": "total_protein_value",
+   "fieldtype": "Data",
+   "label": "Total Protein - Value"
+  },
+  {
+   "fieldname": "albumin_value",
+   "fieldtype": "Data",
+   "label": "Albumin - Value"
+  },
+  {
+   "fieldname": "globulin_value",
+   "fieldtype": "Data",
+   "label": "Globulin - Value"
+  },
+  {
+   "fieldname": "sgot_value",
+   "fieldtype": "Data",
+   "label": "SGOT - Value"
+  },
+  {
+   "fieldname": "sgpt_value",
+   "fieldtype": "Data",
+   "label": "SGPT - Value"
+  },
+  {
+   "fieldname": "bilirubin_value",
+   "fieldtype": "Data",
+   "label": "Bilirubin - Value"
+  },
+  {
+   "fieldname": "urine_re_value",
+   "fieldtype": "Data",
+   "label": "Urine RE - Value"
+  },
+  {
+   "fieldname": "urine_me_value",
+   "fieldtype": "Data",
+   "label": "Urine ME - Value"
+  },
+  {
+   "fieldname": "psa_value",
+   "fieldtype": "Data",
+   "label": "Prostate Specific Antigen (PSA) - Value"
+  },
+  {
+   "fieldname": "section_break_xray",
+   "fieldtype": "Section Break",
+   "label": "G. Standard Chest X Ray (PA) View"
+  },
+  {
+   "fieldname": "xray_date",
+   "fieldtype": "Date",
+   "label": "X Ray Date"
+  },
+  {
+   "fieldname": "xray_result",
+   "fieldtype": "Select",
+   "label": "X Ray Result",
+   "options": "\nNormal\nAbnormal"
+  },
+  {
+   "fieldname": "column_break_xray",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "xray_value",
+   "fieldtype": "Data",
+   "label": "Value (if any important)"
+  },
+  {
+   "fieldname": "xray_report",
+   "fieldtype": "Attach",
+   "label": "X Ray Report"
+  },
+  {
+   "fieldname": "section_break_eye",
+   "fieldtype": "Section Break",
+   "label": "H. Eye Examination"
+  },
+  {
+   "fieldname": "eye_examination_report",
+   "fieldtype": "Attach",
+   "label": "Eye Examination Report"
+  },
+  {
+   "fieldname": "column_break_eye",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eye_examination_remarks",
+   "fieldtype": "Small Text",
+   "label": "Eye Examination Remarks"
+  },
+  {
+   "fieldname": "section_break_ecg",
+   "fieldtype": "Section Break",
+   "label": "I. 12 Lead ECG and Echocardiography"
+  },
+  {
+   "fieldname": "ecg_echo_final_report",
+   "fieldtype": "Small Text",
+   "label": "Final Report"
+  },
+  {
+   "fieldname": "column_break_ecg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ecg_echo_attachment",
+   "fieldtype": "Attach",
+   "label": "ECG / Echo Report Attachment"
+  },
+  {
+   "fieldname": "section_break_height",
+   "fieldtype": "Section Break",
+   "label": "J. Medical Fitness Tests for Persons Working at Height"
+  },
+  {
+   "default": "0",
+   "fieldname": "working_at_height_applicable",
+   "fieldtype": "Check",
+   "label": "Working at Height Tests Applicable"
+  },
+  {
+   "depends_on": "eval:doc.working_at_height_applicable",
+   "fieldname": "section_break_special_exam",
+   "fieldtype": "Section Break",
+   "label": "Special Examination"
+  },
+  {
+   "description": "Uncontrolled hypertension or ischemic heart disease is a contraindication. With hypertension and abnormal ECG findings, refer to a Cardiologist for fitness.",
+   "fieldname": "cardiovascular_exam",
+   "fieldtype": "Small Text",
+   "label": "a) Cardiovascular"
+  },
+  {
+   "description": "Bilateral nystagmus and a positive Romberg sign is an absolute contraindication.",
+   "fieldname": "labyrinthine_tests",
+   "fieldtype": "Small Text",
+   "label": "b) Tests for Labyrinthine functions and sense of position (Bilateral Nystagmus, Romberg sign)"
+  },
+  {
+   "fieldname": "neurological_exam",
+   "fieldtype": "Small Text",
+   "label": "c) Neurological examination (seizure disorders; CT Scan of Brain and E.E.G if indicated)"
+  },
+  {
+   "fieldname": "column_break_special_exam",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "In case of employees suffering from Diabetes Mellitus",
+   "fieldname": "diabetic_control_status",
+   "fieldtype": "Small Text",
+   "label": "d) Assessment of Diabetic Control Status"
+  },
+  {
+   "fieldname": "phobia_assessment",
+   "fieldtype": "Small Text",
+   "label": "e) Assessment of Phobia (Acrophobia) and any other Mental Health Disorder like Anxiety or Depression"
+  },
+  {
+   "fieldname": "vertigo_evaluation",
+   "fieldtype": "Small Text",
+   "label": "f) Evaluation for Vertigo and Dizziness"
+  },
+  {
+   "depends_on": "eval:doc.working_at_height_applicable",
+   "fieldname": "section_break_safety",
+   "fieldtype": "Section Break",
+   "label": "For use of Industrial Safety Section"
+  },
+  {
+   "fieldname": "walk_horizontal_bar_1ft",
+   "fieldtype": "Select",
+   "label": "Walking freely over a horizontal bar at 1 ft. height",
+   "options": "\nPASS\nFAIL"
+  },
+  {
+   "fieldname": "safety_belt_rope_knot",
+   "fieldtype": "Select",
+   "label": "Wearing a safety belt and tying the rope knot",
+   "options": "\nPASS\nFAIL"
+  },
+  {
+   "fieldname": "column_break_safety",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "walk_horizontal_structure_9ft",
+   "fieldtype": "Select",
+   "label": "Walking over a horizontal structure at 9 ft. height wearing a belt",
+   "options": "\nPASS\nFAIL"
+  },
+  {
+   "fieldname": "general_physique",
+   "fieldtype": "Select",
+   "label": "General physique (O.K./NOT O.K)",
+   "options": "\nPASS\nFAIL"
+  },
+  {
+   "fieldname": "section_break_other",
+   "fieldtype": "Section Break",
+   "label": "K. Any Other Information"
+  },
+  {
+   "fieldname": "other_information",
+   "fieldtype": "Text",
+   "label": "Any other information/examination/biological investigation/test as mutually agreed by the Occupier and factory medical officer"
+  },
+  {
+   "fieldname": "section_break_sign",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "column_break_sign",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signature",
+   "fieldtype": "Signature",
+   "label": "Signature"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-02 18:31:07.207076",
+ "modified": "2026-10-25 13:00:59.178811",
  "modified_by": "Administrator",
  "module": "hospital",
  "name": "Form 5",
